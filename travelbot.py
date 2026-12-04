@@ -1,5 +1,6 @@
 import re, random
 from colorama import Fore, init
+import datetime
 
 # Initialize colorama (autoreset ensures each print resets after use)
 init(autoreset=True)
@@ -52,19 +53,86 @@ def packing_tips():
     print(Fore.CYAN + "TravelBot: How many days?")
     days = input(Fore.YELLOW + "You: ")
 
+def weather_update():
+    print(Fore.CYAN + "TravelBot: Where are you?")
+    Location = normalize_input(input(Fore.YELLOW + "You: "))
+    if Location == "bali" or Location == "maldives" or Location == "phuket":
+        print(Fore.GREEN + f"TravelBot: The weather in {Location.title()} is sunny and warm!")
+    elif Location == "swiss alps" or Location == "rocky mountains" or Location == "himalayas":
+        print(Fore.GREEN + f"TravelBot: The weather in {Location.title()} is cold and snowy!")
+    elif Location == "tokyo" or Location == "paris" or Location == "new york":
+        print(Fore.GREEN + f"TravelBot: The weather in {Location.title()} is mild and pleasant!")
+    else: 
+        print(Fore.RED + f"Travelbot: Sorry I don't have weather information for this loation")
+        weather_update()
+
+def news_update():
+    print(Fore.CYAN + "TravelBot: Where are you?")
+    Location = normalize_input(input(Fore.YELLOW + "You: "))
+    if Location == "bali" or Location == "maldives" or Location == "phuket":
+        print(Fore.GREEN + f"TravelBot: The latest news in {Location.title()} is that the beaches are open for tourists!")
+    elif Location == "swiss alps" or Location == "rocky mountains" or Location == "himalayas":
+        print(Fore.GREEN + f"TravelBot: The latest news in {Location.title()} is that the ski resorts are open for tourists!")
+    elif Location == "tokyo" or Location == "paris" or Location == "new york":
+        print(Fore.GREEN + f"TravelBot: The latest news in {Location.title()} is that the museums and attractions are open for tourists!")
+    else: 
+        print(Fore.RED + f"Travelbot: Sorry I don't have news information for this loation")
+     
+
+def packing_tips():
+    print(Fore.CYAN + "TravelBot: Where to?")
+    location = normalize_input(input(Fore.YELLOW + "You: "))
+    print(Fore.CYAN + "TravelBot: How many days?")
+    days = input(Fore.YELLOW + "You: ")
+
     print(Fore.GREEN + f"TravelBot: Packing tips for {days} days in {location}:")
     print(Fore.GREEN + "- Pack versatile clothes.")
     print(Fore.GREEN + "- Bring chargers/adapters.")
     print(Fore.GREEN + "- Check the weather forecast.")
-
 # Tell a random joke
 def tell_joke():
     print(Fore.YELLOW + f"TravelBot: {random.choice(jokes)}")
+
+def get_local_time():
+    print(Fore.CYAN + "TravelBot: Where are you?")
+    Location = normalize_input(input(Fore.YELLOW + "You: "))
+    if Location == "maldives":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=6)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "bali":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=9)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "phuket":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=8)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "swiss alps":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=2)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "rocky mountains":
+        local_time = datetime.datetime.utcnow() - datetime.timedelta(hours=8)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "himalayas":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "tokyo":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=10)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "paris":
+        local_time = datetime.datetime.utcnow() + datetime.timedelta(hours=1)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    elif Location == "new york":
+        local_time = datetime.datetime.utcnow() - datetime.timedelta(hours=5)
+        print(Fore.GREEN + f"TravelBot: The local time in {Location.title()} is {local_time.strftime('%H:%M')}.")
+    else:
+        print(Fore.RED + f"Travelbot: Sorry I don't have time information for this loation")
 
 # Display help menu
 def show_help():
     print(Fore.MAGENTA + "\nI can:")
     print(Fore.GREEN + "- Suggest travel spots (say 'recommendation')")
+    print(Fore.GREEN +"-Give weather updates (say 'weather')")
+    print(Fore.GREEN + "-Give local time(say 'time')")
+    print(Fore.GREEN + "- Provide news updates (say 'news')")
     print(Fore.GREEN + "- Offer packing tips (say 'packing')")
     print(Fore.GREEN + "- Tell a joke (say 'joke')")
     print(Fore.CYAN + "Type 'exit' or 'bye' to end.\n")
@@ -83,8 +151,14 @@ def chat():
 
         if "recommend" in user_input or "suggest" in user_input:
             recommend()
+        elif "weather" in user_input:
+            weather_update()
         elif "pack" in user_input or "packing" in user_input:
             packing_tips()
+        elif "time" in user_input:
+            get_local_time()
+        elif "news" in user_input:
+            news_update()
         elif "joke" in user_input or "funny" in user_input:
             tell_joke()
         elif "help" in user_input:
